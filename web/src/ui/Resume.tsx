@@ -36,6 +36,7 @@ const EN_RESUME: { title: string; entries: ResumeEntry[] } = {
       {
         period: '2026 – 2030',
         place: 'Chennai Institute of Technology',
+        logo: { src: `${import.meta.env.BASE_URL}images/01-university.png`, alt: 'Chennai Institute of Technology' },
         role: 'B.E. in Electronics and Communication Engineering',
         points: [
           'Chennai, India. First-year student building a hybrid ECE and AI skill set',
@@ -45,6 +46,7 @@ const EN_RESUME: { title: string; entries: ResumeEntry[] } = {
       {
         period: '2026 – Now',
         place: 'ECE Student × AI Builder',
+        logo: { src: `${import.meta.env.BASE_URL}images/02-role.png`, alt: 'ECE Student × AI Builder' },
         role: 'Projects',
         points: [
           'Audio Accessibility Communicator: Gemini-powered speech aid for people who cannot speak (Python, Streamlit)',
@@ -56,6 +58,7 @@ const EN_RESUME: { title: string; entries: ResumeEntry[] } = {
       {
         period: 'Jul – Aug 2026',
         place: 'MIRAI School of Technology',
+        logo: { src: `${import.meta.env.BASE_URL}images/03-employer.png`, alt: 'MIRAI School of Technology' },
         role: 'AI Intern (Virtual) · Prompt Engineering & Software Dev',
         points: [
           'Built and deployed Gemini-powered web tools: chatbots, image generators and resume optimizers',
@@ -65,6 +68,7 @@ const EN_RESUME: { title: string; entries: ResumeEntry[] } = {
       {
         period: '2022 – 2025',
         place: 'UAE Games 2025',
+        logo: { src: `${import.meta.env.BASE_URL}images/04-achievement.png`, alt: 'UAE Games 2025' },
         role: 'Bronze Medal · High Jump · National level, Abu Dhabi',
         points: [
           'ADEK Cup: 1× Silver and 2× Bronze in Track & Field',
@@ -75,6 +79,7 @@ const EN_RESUME: { title: string; entries: ResumeEntry[] } = {
       {
         period: 'Next',
         place: 'Focus: VLSI',
+        logo: { src: `${import.meta.env.BASE_URL}images/05-focus.png`, alt: 'VLSI' },
         role: 'Chip design, verification and digital logic',
         points: [
           'Verilog · FPGA · testbench verification · C · Python',
