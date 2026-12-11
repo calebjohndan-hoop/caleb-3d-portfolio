@@ -1,5 +1,6 @@
 ---
 title: UAE Games 2025
+banner: works/banners/uae-games.jpg
 year: 2025
 role: Athlete, High Jump
 tags: [Track & Field, National level]

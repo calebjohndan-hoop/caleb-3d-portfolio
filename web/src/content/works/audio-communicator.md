@@ -1,5 +1,6 @@
 ---
 title: Audio Accessibility Communicator
+banner: works/banners/audio-communicator.jpg
 year: 2026
 role: Solo project
 tags: [Python, Streamlit, Gemini API, gTTS]

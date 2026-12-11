@@ -1,5 +1,6 @@
 ---
 title: AI Clinical Note Auditor
+banner: works/banners/clinical-note-auditor.jpg
 year: 2026
 role: Solo hackathon entry
 tags: [Gemini API, Healthcare AI]

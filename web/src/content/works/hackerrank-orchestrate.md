@@ -1,5 +1,6 @@
 ---
 title: HackerRank Orchestrate 2026
+banner: works/banners/hackerrank-orchestrate.jpg
 year: 2026
 role: Solo participant
 tags: [AI agent, Hackathon]

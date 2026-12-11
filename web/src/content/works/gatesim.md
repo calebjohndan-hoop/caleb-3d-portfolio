@@ -1,5 +1,6 @@
 ---
 title: GateSim, a gate-level logic simulator
+banner: works/banners/gatesim.jpg
 year: 2026
 role: Harvard CS50x final project
 tags: [C, Digital Logic]

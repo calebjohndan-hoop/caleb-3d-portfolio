@@ -1,7 +1,8 @@
 ---
 title: NanoALU-4, a 4-bit ALU on FPGA
+banner: works/banners/nanoalu-4.jpg
 year: 2026
-role: Solo project (ongoing)
+role: Solo project
 tags: [Verilog, Tang Nano 9K, Testbench]
 ---
 

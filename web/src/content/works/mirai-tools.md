@@ -1,5 +1,6 @@
 ---
 title: Gemini Web Tools
+banner: works/banners/mirai-tools.jpg
 year: 2026
 role: AI Intern (Virtual), MIRAI School of Technology
 tags: [Python, Streamlit, JavaScript, Gemini API]
