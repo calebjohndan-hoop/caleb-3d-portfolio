@@ -1,3 +1,4 @@
+import { SOCIAL_ICONS } from './ui/SocialIcons'
 import { Suspense, useRef, useState } from 'react'
 import { Canvas } from '@react-three/fiber'
 import { motion, useScroll, useTransform, type MotionValue } from 'framer-motion'
@@ -154,6 +155,22 @@ export default function App() {
         aria-hidden="true"
       /> */}
 
+      {/* Persistent top-right actions (replaces Sen's GitHub + language buttons) */}
+      <nav className="top-actions" aria-label="Quick links">
+        <a className="ta-icon" href="https://github.com/calebjohndan-hoop" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+          <SOCIAL_ICONS.github />
+        </a>
+        <a className="ta-icon" href="https://www.linkedin.com/in/caleb-john-daniel-balakumar" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+          <SOCIAL_ICONS.linkedin />
+        </a>
+        <a className="ta-icon" href="mailto:calebjohndan@gmail.com" aria-label="Email" title="Email">
+          <SOCIAL_ICONS.mail />
+        </a>
+        <a className="ta-pill" href={`${import.meta.env.BASE_URL}Caleb_John_Daniel_Balakumar_Resume.pdf`} target="_blank" rel="noopener noreferrer">
+          Résumé
+        </a>
+      </nav>
+
       {/* 中英切换暂时隐藏，默认中文 */}
       {/* <LangToggle lang={lang} onToggle={() => setLang((l) => (l === 'en' ? 'zh' : 'en'))} /> */}
 
@@ -168,7 +185,6 @@ export default function App() {
           <span className="hm-name">Caleb John Daniel Balakumar</span>
           <span>ECE Student · AI Builder</span>
         </div>
-        <div className="hero-meta hm-tr">Portfolio · 2026</div>
         <div className="hero-meta hm-bl">Verilog · C · Python</div>
         <div className="hero-meta hm-right">Based in Chennai</div>
       </motion.div>
@@ -181,16 +197,15 @@ export default function App() {
         <Hero lang={lang} cueOpacity={cueOpacity} />
         <Resume lang={lang} />
         <Works lang={lang} innerRef={worksRef} />
+        <footer className="site-footer">
+          <span>© 2026 Caleb John Daniel Balakumar</span>
+          <a className="site-credit" href="https://about.senbuzy.com" target="_blank" rel="noopener noreferrer">
+            Original 3D portfolio code by Sen Zheng
+          </a>
+        </footer>
       </main>
 
-      <a
-        className="site-credit"
-        href="https://about.senbuzy.com"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Original 3D portfolio code by Sen Zheng
-      </a>
+
     </>
   )
 }
