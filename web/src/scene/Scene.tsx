@@ -149,14 +149,16 @@ function Man2({
   const { scene, animations } = useGLTF(`${import.meta.env.BASE_URL}models/me.glb`)
 
   // 克隆模型；收集眼睛对象、聚焦锚点对象、glb 自带相机、各锚点景深开关
-  const { model, eyes, points, startPoint, glbCam, focusNode, dof } = useMemo(() => {
+  const { model, head, eyes, points, startPoint, glbCam, focusNode, dof } = useMemo(() => {
     const clone = scene.clone(true)
     const eyes: any[] = []
     const pmap: Record<string, any> = {}
     let startPoint: any = null
     let glbCam: any = null
     let focusNode: any = null
+    let head: any = null
     clone.traverse((o: any) => {
+      if (o.name === 'face') head = o
       if (o.isMesh) {
         o.castShadow = true
         o.receiveShadow = true
@@ -204,6 +206,7 @@ function Man2({
     const effRange = (o: any): number => ud(o).dofFocusRange ?? 0
     return {
       model: clone,
+      head: head ? { obj: head, base: head.quaternion.clone() } : null,
       eyes,
       points: pts,
       startPoint: start,
@@ -456,6 +459,20 @@ function Man2({
         camera.fov = glbCam.fov
         camera.updateProjectionMatrix()
       }
+    }
+
+    // 4a) Head follows the cursor on the opening view (painted-eye bust has no eye meshes).
+    //     Weight fades to 0 as the camera leaves the hero so sticker close-ups stay framed.
+    if (head && !isMobile.current) {
+      const w = inWorks ? 0 : 1 - THREE.MathUtils.smoothstep(s, -0.95, -0.55)
+      tmpEuler.current.set(
+        -smouse.current.y * THREE.MathUtils.degToRad(5) * w,
+        smouse.current.x * THREE.MathUtils.degToRad(11) * w,
+        0
+      )
+      tmpQuat.current.setFromEuler(tmpEuler.current)
+      desiredQuat.current.copy(head.base).premultiply(tmpQuat.current)
+      head.obj.quaternion.slerp(desiredQuat.current, 0.12)
     }
 
     // 4) 眼睛跟随（用当前激活相机做屏幕投影）；移动端 / 触屏则跳过
