@@ -120,8 +120,8 @@ const EN: WorksLang = {
       tagline: 'National level · Abu Dhabi',
       items: [
         { name: 'UAE Games 2025', meta: 'Bronze · High Jump', slug: 'uae-games' },
-        { name: 'ADEK Cup', meta: '1× Silver · 2× Bronze' },
-        { name: 'School Sports Meet', meta: '3× Champion', tags: ['100m', 'High Jump', 'Long Jump'] },
+        { name: 'ADEK Cup', meta: '1× Silver · 2× Bronze', slug: 'adek-cup' },
+        { name: 'School Sports Meet', meta: '3× Champion', tags: ['100m', 'High Jump', 'Long Jump'], slug: 'sports-meet' },
       ],
     },
     {
