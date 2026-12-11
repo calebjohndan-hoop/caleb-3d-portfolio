@@ -22,20 +22,15 @@ function Backdrop() {
 
 type Lang = 'en' | 'zh'
 
-const COPY = {
+const EN_COPY = {
   en: {
-    title: 'About Sen',
+    title: 'Hi, I\u2019m Caleb',
     paragraphs: [
-      "I'm Sen — a creative technologist living where code meets art. I spend my days around coding, creativity, playful interaction & design, and CG work. I love studying and combining skills across different fields — to create, and to explore more possibilities.",
-    ],
-  },
-  zh: {
-    title: 'About Sen',
-    paragraphs: [
-      '我是 Sen——一个游走在代码与艺术之间的创意技术人。我常年和 Coding、创意、有趣的交互 & 设计、CG 创作等打交道，喜欢研究并组合不同领域的技能，来创造并探索更多可能性。',
+      'ECE student at Chennai Institute of Technology, building where digital hardware meets AI. I design logic in Verilog and C, ship Gemini-powered apps in Python, and I\u2019m heading toward VLSI chip design.',
     ],
   },
 }
+const COPY = { en: EN_COPY.en, zh: EN_COPY.en }
 
 function Hero({ lang, cueOpacity }: { lang: Lang; cueOpacity: MotionValue<number> }) {
   const { title, paragraphs } = COPY[lang]
@@ -92,7 +87,7 @@ function LangToggle({ lang, onToggle }: { lang: Lang; onToggle: () => void }) {
 }
 
 export default function App() {
-  const [lang, setLang] = useState<Lang>('zh')
+  const [lang, setLang] = useState<Lang>('en')
   const { scrollY } = useScroll()
   // 作品区蒙层：以作品区顶部从视口底进入到视口中部的进度，驱动 3D 渐暗 + 模糊
   const worksRef = useRef(null)
@@ -170,12 +165,12 @@ export default function App() {
         <span className="hero-mark bl">+</span>
         <span className="hero-mark br">+</span>
         <div className="hero-meta hm-tl">
-          <span className="hm-name">Sen Zheng 郑越升</span>
-          <span>Creative Technologist</span>
+          <span className="hm-name">Caleb John Daniel Balakumar</span>
+          <span>ECE Student · AI Builder</span>
         </div>
-        <div className="hero-meta hm-tr">Portfolio — 2026</div>
-        <div className="hero-meta hm-bl">Code · Art · Play</div>
-        <div className="hero-meta hm-right">Based in Shenzhen</div>
+        <div className="hero-meta hm-tr">Portfolio · 2026</div>
+        <div className="hero-meta hm-bl">Verilog · C · Python</div>
+        <div className="hero-meta hm-right">Based in Chennai</div>
       </motion.div>
 
       {/* 全屏胶片噪点蒙层（multiply 混合） */}
@@ -187,6 +182,15 @@ export default function App() {
         <Resume lang={lang} />
         <Works lang={lang} innerRef={worksRef} />
       </main>
+
+      <a
+        className="site-credit"
+        href="https://about.senbuzy.com"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Original 3D portfolio code by Sen Zheng
+      </a>
     </>
   )
 }
