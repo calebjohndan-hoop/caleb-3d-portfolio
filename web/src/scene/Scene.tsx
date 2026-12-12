@@ -135,13 +135,13 @@ function Man2({
 
   const eye = {
     enabled: true,
-    gain: 3,
-    maxYaw: 15,
-    maxPitch: 8,
+    gain: 1.5,
+    maxYaw: 16,
+    maxPitch: 7,
     invertX: false,
     invertY: false,
     smooth: 0.44,
-    crossEye: 45,
+    crossEye: 10,
     crossRadius: 0.25,
   }
 
@@ -162,6 +162,21 @@ function Man2({
       if (o.isMesh) {
         o.castShadow = true
         o.receiveShadow = true
+        // The cartoon texture already has its shading painted in. Lit normally, the scene light adds a
+        // second layer of shading and the face goes blotchy, so most of its colour comes through as
+        // emission and the light only adds a little form.
+        const nm = `${o.name} ${o.parent?.name ?? ''}`
+        if (!/sticker/i.test(nm)) {
+          const mats = Array.isArray(o.material) ? o.material : [o.material]
+          mats.forEach((m: any) => {
+            if (!m || !m.map || !('emissive' in m)) return
+            m.emissive = new THREE.Color(0xffffff)
+            m.emissiveMap = m.map
+            m.emissiveIntensity = /eye/i.test(nm) ? 0.45 : 0.62
+            m.color = new THREE.Color(0.5, 0.5, 0.5)
+            m.needsUpdate = true
+          })
+        }
       }
       if (o.isCamera) glbCam = o
       // 首页锚点：兼容旧名 focus-start 与 intro3d 统一命名 focus-0
@@ -459,20 +474,6 @@ function Man2({
         camera.fov = glbCam.fov
         camera.updateProjectionMatrix()
       }
-    }
-
-    // 4a) Head follows the cursor on the opening view (painted-eye bust has no eye meshes).
-    //     Weight fades to 0 as the camera leaves the hero so sticker close-ups stay framed.
-    if (head && !isMobile.current) {
-      const w = inWorks ? 0 : 1 - THREE.MathUtils.smoothstep(s, -0.95, -0.55)
-      tmpEuler.current.set(
-        -smouse.current.y * THREE.MathUtils.degToRad(5) * w,
-        smouse.current.x * THREE.MathUtils.degToRad(11) * w,
-        0
-      )
-      tmpQuat.current.setFromEuler(tmpEuler.current)
-      desiredQuat.current.copy(head.base).premultiply(tmpQuat.current)
-      head.obj.quaternion.slerp(desiredQuat.current, 0.12)
     }
 
     // 4) 眼睛跟随（用当前激活相机做屏幕投影）；移动端 / 触屏则跳过
