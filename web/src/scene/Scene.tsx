@@ -135,7 +135,7 @@ function Man2({
 
   const eye = {
     enabled: true,
-    gain: 1.5,
+    gain: 1.25,
     maxYaw: 16,
     maxPitch: 7,
     invertX: false,
@@ -172,8 +172,10 @@ function Man2({
             if (!m || !m.map || !('emissive' in m)) return
             m.emissive = new THREE.Color(0xffffff)
             m.emissiveMap = m.map
-            m.emissiveIntensity = /eye/i.test(nm) ? 0.45 : 0.62
-            m.color = new THREE.Color(0.5, 0.5, 0.5)
+            m.emissiveIntensity = /eye/i.test(nm) ? 0.7 : 0.9
+            m.color = new THREE.Color(0.22, 0.22, 0.22)
+            if ('envMapIntensity' in m) m.envMapIntensity = /eye/i.test(nm) ? 0.6 : 0.12  // no blue sheen on brows/hair
+            if (!/eye/i.test(nm) && 'roughness' in m) m.roughness = 0.95
             m.needsUpdate = true
           })
         }
