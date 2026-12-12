@@ -166,7 +166,22 @@ function Man2({
         // second layer of shading and the face goes blotchy, so most of its colour comes through as
         // emission and the light only adds a little form.
         const nm = `${o.name} ${o.parent?.name ?? ''}`
-        if (!/sticker/i.test(nm)) {
+        if (/sticker/i.test(nm)) {
+          // stickers: show the artwork as drawn (no shading), sharp at grazing angles
+          const mats = Array.isArray(o.material) ? o.material : [o.material]
+          mats.forEach((m: any) => {
+            if (!m || !m.map || !('emissive' in m)) return
+            m.map.anisotropy = 16
+            m.map.needsUpdate = true
+            m.emissive = new THREE.Color(0xffffff)
+            m.emissiveMap = m.map
+            m.emissiveIntensity = 0.78
+            m.color = new THREE.Color(0.2, 0.2, 0.2)
+            if ('envMapIntensity' in m) m.envMapIntensity = 0.1
+            m.needsUpdate = true
+          })
+          o.renderOrder = 2
+        } else {
           const mats = Array.isArray(o.material) ? o.material : [o.material]
           mats.forEach((m: any) => {
             if (!m || !m.map || !('emissive' in m)) return
@@ -541,8 +556,8 @@ function Post2({
     dof: true,
     startBokeh: 7.4,
     startRange: 2.0,
-    focusBokeh: 11.0,
-    focusRange: 0.15,
+    focusBokeh: 6.0,   // softer background blur; Sen's 11 smeared the sticker edges
+    focusRange: 0.5,   // wide sharp zone so the whole sticker (on a curved cheek) stays crisp, even mid-move
     startBlendFrame: 48,
     endBlendFrame: RESUME_FRAMES - 50, // 末节点附近回到"起始帧"景深档（原 250−50=200）
   }
