@@ -61,6 +61,7 @@ p.add_argument("--copy-orbit", type=float, default=1.0, help="with --camera-copy
 p.add_argument("--copy-hero", type=float, default=1.0, help="with --camera-copy: extra pull-back for the opening view, eased out by the first CV stop")
 p.add_argument("--works-spin", type=float, default=-330, help="sen camera: degrees the head turns during Works (Sen: -330). "
                "Use a small turn for heads that only look right from the front")
+p.add_argument("--hero-dist", type=float, default=1.0, help="extra pull-back for the opening view only, so the whole head fits")
 p.add_argument("--hero-v", type=float, default=0.16, help="height (-1 to 1) the opening view aims at; lower puts the head higher on screen")
 p.add_argument("--torso", action="store_true", help="add a plain dark torso under a bust that is cut off at the shoulders")
 p.add_argument("--preview")
@@ -293,7 +294,7 @@ def shot(frame, target, normal, dist, side=0.0, lift=0.0, frame_left=0.0):
 
 
 hero_shot = hit_front(0, args.hero_v) or hero  # the hero frames a little lower, so the head sits high above the title
-shot(0, hero_shot[0], Vector((0, -1, 0)), dist=2.4 if args.camera == "front" else 2.75, lift=0.1)
+shot(0, hero_shot[0], Vector((0, -1, 0)), dist=(2.4 if args.camera == "front" else 2.75) * args.hero_dist, lift=0.1)
 last = FRAMES_PER_NODE * (args.entries + 1)
 if args.camera == "sen":
     # Measured from Sen's CameraAction: close-ups about 1 m from the sticker, about 45 degrees off the
